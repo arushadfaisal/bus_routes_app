@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'bus_schedule_screen.dart';
 import 'ferry_schedule_screen.dart';
+import 'home.dart';
 
 void main() {
   runApp(const ScheduleApp());
@@ -36,6 +37,7 @@ class _MainScreenState extends State<MainScreen> {
 
   static const List<Widget> _widgetOptions = <Widget>[
     BusScheduleScreen(),
+    HomeScreen(),
     FerryScheduleScreen(),
   ];
 
@@ -58,6 +60,10 @@ class _MainScreenState extends State<MainScreen> {
           BottomNavigationBarItem(
             icon: Icon(Icons.directions_bus),
             label: 'Bus',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home_filled),
+            label: 'Home',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.directions_boat),

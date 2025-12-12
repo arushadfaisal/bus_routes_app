@@ -12,6 +12,8 @@ class _FerryScheduleScreenState extends State<FerryScheduleScreen> {
   // Helper list for mapping index to day name for the selector chips.
   // Index 0 = Sun, 6 = Sat.
   final List<String> _days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  Size get screenSize => MediaQuery.of(context).size;
+  int get screenWidth => screenSize.width.ceil();
 
   // State variable to track the selected day (0=Sun, 6=Sat).
   int _selectedDayIndex = 0; 
@@ -91,9 +93,9 @@ class _FerryScheduleScreenState extends State<FerryScheduleScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Effective from 20 July 2025',
-              style: TextStyle(fontSize: 16, fontStyle: FontStyle.italic, color: Colors.grey),
+            Text(
+              'Effective from 05 October 2025',
+              style: TextStyle(fontSize: screenWidth * 0.05, fontStyle: FontStyle.italic, color: Colors.grey),
             ),
             const SizedBox(height: 20),
             
@@ -126,6 +128,7 @@ class _FerryScheduleScreenState extends State<FerryScheduleScreen> {
               : _days[index].substring(0, 1);
 
           return Expanded(
+            flex: isSelected ? 10 : 9, // Slightly larger flex for selected day
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 2.0),
               child: ActionChip(
@@ -133,7 +136,7 @@ class _FerryScheduleScreenState extends State<FerryScheduleScreen> {
                 labelStyle: TextStyle(
                   color: isSelected ? Colors.white : Colors.indigo.shade800,
                   fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                  fontSize: 12,
+                  fontSize: screenWidth * 0.04,
                 ),
                 backgroundColor: isSelected ? Colors.indigo.shade600 : Colors.indigo.shade50,
                 side: BorderSide(color: isSelected ? Colors.indigo.shade800 : Colors.indigo.shade200),
@@ -166,10 +169,10 @@ class _FerryScheduleScreenState extends State<FerryScheduleScreen> {
           ),
           child: Text(
             title,
-            style: const TextStyle(
+            style: TextStyle(
               color: Colors.white, 
               fontWeight: FontWeight.bold, 
-              fontSize: 15
+              fontSize: screenWidth * 0.05
             ),
             textAlign: TextAlign.center,
           ),
@@ -211,7 +214,7 @@ class _FerryScheduleScreenState extends State<FerryScheduleScreen> {
               child: Text(
                 time,
                 style: TextStyle(
-                  fontSize: 15,
+                  fontSize: screenWidth * 0.05,
                   fontWeight: fontWeight,
                   color: textColor,
                 ),
@@ -273,11 +276,13 @@ class _FerryScheduleScreenState extends State<FerryScheduleScreen> {
   }
 
   Widget _buildNotes() {
-    return const Padding(
+    return Padding(
       padding: EdgeInsets.only(top: 8.0),
       child: Text(
-        'Note: This is a test project made by Arushad Faisal for his own interest. In no way shape or form is it an official application by any party.',
-        style: TextStyle(fontSize: 14, color: Colors.black54),
+         'Notes:\n - This is a test project. Its not an official application.\n' 
+        ' - Please note that the timings mentioned above are the departure times of the buses from each starting point.\n'
+        ' - There will be no ferry service on Friday from 11:45 - 14:00 hours.\n',
+        style: TextStyle(fontSize: screenWidth * 0.04, color: Colors.black54),
       ),
     );
   }

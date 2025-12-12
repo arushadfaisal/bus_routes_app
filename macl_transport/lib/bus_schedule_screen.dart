@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'data.dart'; // Import the data file containing ScheduleTime and bus schedules
+import 'dart:math'; // For ceil function
 
 class BusScheduleScreen extends StatefulWidget {
   const BusScheduleScreen({super.key});
@@ -12,6 +13,8 @@ class _BusScheduleScreenState extends State<BusScheduleScreen> {
   // Helper list for mapping index to day name for the selector chips.
   // Index 0 = Sun, 6 = Sat.
   final List<String> _days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  Size get screenSize => MediaQuery.of(context).size;
+  int get screenWidth => screenSize.width.ceil();
 
   // State variable to track the selected day (0=Sun, 6=Sat).
   int _selectedDayIndex = 0; 
@@ -100,9 +103,9 @@ class _BusScheduleScreenState extends State<BusScheduleScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Effective from 20 July 2025',
-              style: TextStyle(fontSize: 16, fontStyle: FontStyle.italic, color: Colors.grey),
+            Text(
+              'Effective from 05 October 2025',
+              style: TextStyle(fontSize: screenWidth * 0.05, fontStyle: FontStyle.italic, color: Colors.grey),
             ),
             const SizedBox(height: 20),
             
@@ -132,14 +135,15 @@ class _BusScheduleScreenState extends State<BusScheduleScreen> {
               : _days[index].substring(0, 1);
 
           return Expanded(
+            flex: isSelected ? 10 : 9, // Slightly larger flex for selected day
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 2.0),
+              padding: const EdgeInsets.symmetric(horizontal: 0.1),
               child: ActionChip(
                 label: Text(dayText),
                 labelStyle: TextStyle(
                   color: isSelected ? Colors.white : primaryGreen,
                   fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                  fontSize: 12,
+                  fontSize: screenWidth * 0.04,
                 ),
                 backgroundColor: isSelected ? Colors.green.shade600 : secondaryGreen,
                 side: BorderSide(color: isSelected ? Colors.green.shade800 : borderGreen),
@@ -172,10 +176,10 @@ class _BusScheduleScreenState extends State<BusScheduleScreen> {
           ),
           child: Text(
             title,
-            style: const TextStyle(
+            style: TextStyle(
               color: Colors.white, 
               fontWeight: FontWeight.bold, 
-              fontSize: 12.5
+              fontSize: screenWidth * 0.05,
             ),
             textAlign: TextAlign.center,
           ),
@@ -219,7 +223,7 @@ class _BusScheduleScreenState extends State<BusScheduleScreen> {
               child: Text(
                 time,
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: screenWidth * 0.05,
                   fontWeight: fontWeight,
                   color: textColor,
                 ),
@@ -237,14 +241,14 @@ class _BusScheduleScreenState extends State<BusScheduleScreen> {
     // Fetch times for all 4 routes
     final times1 = _getTimesForSelectedDay(busScheduleRoute1);
     final times2 = _getTimesForSelectedDay(busScheduleRoute2);
-    final times3 = _getTimesForSelectedDay(busScheduleRoute3);
-    final times4 = _getTimesForSelectedDay(busScheduleRoute4);
+    //final times3 = _getTimesForSelectedDay(busScheduleRoute3);
+    //final times4 = _getTimesForSelectedDay(busScheduleRoute4);
 
     // Find the next time for all 4 routes
     final nextTime1 = _findNextBusTime(times1);
     final nextTime2 = _findNextBusTime(times2);
-    final nextTime3 = _findNextBusTime(times3);
-    final nextTime4 = _findNextBusTime(times4);
+    //final nextTime3 = _findNextBusTime(times3);
+    //final nextTime4 = _findNextBusTime(times4);
     
     // Constant space between columns
     const double columnSpacing = 8.0;
@@ -265,7 +269,7 @@ class _BusScheduleScreenState extends State<BusScheduleScreen> {
             // Route 1 Column
             Expanded(
               child: _TimeColumn(
-                title: 'ATC -> West Parking', 
+                title: 'ATC \nDeparture', 
                 times: times1, 
                 nextTime: nextTime1
               ),
@@ -275,31 +279,12 @@ class _BusScheduleScreenState extends State<BusScheduleScreen> {
             // Route 2 Column
             Expanded(
               child: _TimeColumn(
-                title: 'West Parking -> ATC', 
+                title: 'W. Supply Departure', 
                 times: times2, 
                 nextTime: nextTime2
               ),
             ),
             const SizedBox(width: columnSpacing),
-            
-            // Route 3 Column
-            Expanded(
-              child: _TimeColumn(
-                title: 'W. Parking -> Water Supply', 
-                times: times3, 
-                nextTime: nextTime3
-              ),
-            ),
-            const SizedBox(width: columnSpacing),
-            
-            // Route 4 Column
-            Expanded(
-              child: _TimeColumn(
-                title: 'Water Supply -> W. Parking', 
-                times: times4, 
-                nextTime: nextTime4
-              ),
-            ),
           ],
         ),
       ),
@@ -307,11 +292,14 @@ class _BusScheduleScreenState extends State<BusScheduleScreen> {
   }
 
   Widget _buildNotes() {
-    return const Padding(
+    return Padding(
       padding: EdgeInsets.only(top: 8.0),
       child: Text(
-        'Note: This is a test project made by Arushad Faisal for his own interest. In no way shape or form is it an official application by any party.',
-        style: TextStyle(fontSize: 14, color: Colors.black54),
+        'Notes:\n - This is a test project. Its not an official application.\n' 
+        ' - Please note that the timings mentioned above are the departure times of the buses from each starting point.\n'
+        ' - There will be no bus service on Friday from 11:45 - 14:00 hours.\n'
+        ' - On Weekends & Public Holidays, buses will run every 20 minutes between 07:00 - 09:00 and 16:00 - 17:00.\n',
+        style: TextStyle(fontSize: screenWidth * 0.04, color: Colors.black54),
       ),
     );
   }
